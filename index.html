@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Berita Thailand Terkini</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f4f4;color:#222}
+a{text-decoration:none;color:#c1121f}
+
+/* HEADER */
+header{background:#111;color:#fff}
+.header-inner{max-width:1200px;margin:auto;padding:15px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#c1121f}
+nav a{color:#fff;margin-left:15px;font-size:14px}
+
+/* CONTAINER */
+.container{max-width:1200px;margin:auto;padding:15px}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:3fr 1fr;gap:20px}
+
+/* NEWS */
+article{background:#fff;padding:15px;border-radius:6px;margin-bottom:15px}
+article h3{margin:0 0 8px;font-size:18px}
+article small{color:#777;font-size:12px}
+article p{font-size:14px;line-height:1.6}
+
+/* SIDEBAR */
+.sidebar{background:#fff;padding:15px;border-radius:6px}
+.sidebar h4{margin-top:0;border-bottom:2px solid #c1121f;padding-bottom:5px}
+.sidebar ul{list-style:none;padding:0}
+.sidebar li{margin-bottom:10px}
+
+/* FOOTER */
+footer{background:#111;color:#fff;text-align:center;padding:15px;margin-top:30px;font-size:13px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .grid{grid-template-columns:1fr}
+  nav{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">THAI<span>NEWS</span></div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Kriminal</a>
+      <a href="#">Politik</a>
+      <a href="#">Ekonomi</a>
+      <a href="#">Wisata</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <h1>📰 Berita Thailand Hari Ini</h1>
+
+  <!-- IKLAN DI BAWAH JUDUL -->
+  <div style="margin:15px 0;text-align:center">
+    <script src="https://abundantsneer.com/21/af/5f/21af5f758cdf9403ed0376b2d0eaf11f.js"></script>
+  </div>
+
+  <div class="grid">
+    <!-- MAIN NEWS -->
+    <div id="news">Loading...</div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h4>Berita Populer</h4>
+      <ul>
+        <li><a href="#">Polisi Thailand Ungkap Kasus Besar</a></li>
+        <li><a href="#">Krisis Ekonomi Regional</a></li>
+        <li><a href="#">Pariwisata Thailand Meningkat</a></li>
+        <li><a href="#">Cuaca Ekstrem Melanda</a></li>
+      </ul>
+
+      <!-- IKLAN SIDEBAR -->
+      <div style="margin-top:20px;padding:15px;background:#eee;text-align:center;font-size:12px">
+        <script src="https://abundantsneer.com/fc/87/e6/fc87e63462e16c06b911af2ffc279f39.js"></script>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- IKLAN BANNER 728x90 -->
+<div style="max-width:728px;margin:20px auto;text-align:center">
+<script>
+  atOptions = {
+    'key' : 'f2c8e7a0401774bc2d30d0c76d961d94',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script src="https://abundantsneer.com/f2c8e7a0401774bc2d30d0c76d961d94/invoke.js"></script>
+</div>
+
+<footer>
+  © 2026 ThaiNews · Sumber: Media Thailand
+</footer>
+
+<!-- SCRIPT BERITA (TIDAK DIUBAH) -->
+<script>
+const rssUrl = "https://www.thairath.co.th/rss/news";
+const api = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl);
+
+fetch(api)
+.then(res => res.json())
+.then(data => {
+  if (!data.items || data.items.length === 0) {
+    document.getElementById("news").innerHTML = "RSS tidak tersedia";
+    return;
+  }
+
+  let html = "";
+  data.items.slice(0,10).forEach(item => {
+    html += `
+      <article>
+        <h3>${item.title}</h3>
+        <small>${item.pubDate}</small>
+        <p>${item.description.replace(/<[^>]+>/g,'').slice(0,220)}...</p>
+        <a href="${item.link}" target="_blank" rel="nofollow noopener">
+          Baca sumber →
+        </a>
+      </article>
+    `;
+  });
+
+  document.getElementById("news").innerHTML = html;
+})
+.catch(() => {
+  document.getElementById("news").innerHTML = "Gagal memuat berita";
+});
+</script>
+
+</body>
+</html>
