@@ -1,0 +1,75 @@
+=== PANDUAN LENGKAP FITUR BARU KAMPION ===
+
+1. PERINTAH WAJIB (SETIAP UPLOAD FILE / GANTI DATABASE)
+-------------------------------------------------------
+Setiap kali Anda upload file update atau mengganti file database (kampions.sqlite),
+ANDA WAJIB MENJALANKAN 2 PERINTAH INI DI TERMINAL VPS:
+
+   php artisan migrate
+   (Untuk membuat kolom 'ai_content' di database)
+
+   php artisan db:seed --class=SettingsSeeder
+   (Untuk memunculkan kolom input Prefix & Suffix di menu Settings)
+
+
+2. STRATEGI SEO "SANDWICH" (SCALING JUTAAN POST)
+------------------------------------------------
+Fitur ini membuat URL unik dengan pola: PREFIX - JUDUL - SUFFIX - KODE.
+Tujuannya untuk scaling konten hingga jutaan URL unik.
+
+CARA SETTING:
+   1. Masuk ke Admin Panel -> Settings -> Tab "Permalinks".
+   2. URL Modifier Type: Pilih "Sandwich".
+   3. Modifier Prefix: Isi kata depan (satu per baris).
+      Contoh:
+      hot
+      viral
+      top
+   4. Modifier Suffix: Isi kata belakang (satu per baris).
+      Contoh:
+      review
+      2026
+      terbaru
+   5. Masuk Tab "Scraper / SEO" -> Isi "Sitemap Prefix Count" (misal: 10).
+
+HASIL:
+   1 Post akan punya BANYAK URL.
+   Rumus: (Jumlah Prefix) x (Jumlah Suffix) x (Jumlah Count).
+   Contoh: 5 Prefix x 5 Suffix x 10 Count = 250 URL Unik per Post.
+
+CATATAN SITEMAP (AUTO-SAFE):
+   Sistem otomatis mengatur limit sitemap agar 1 file XML tidak melebihi 50.000 URL.
+   Jadi, biarkan setting "Sitemap Limit" di angka default (misal 1000). Sistem yang akan menghitung amannya.
+
+
+3. INTEGRASI AI CONTENT (UNTUK BOT PYTHON)
+------------------------------------------
+Fitur untuk menampilkan artikel buatan AI di atas artikel hasil scraping (Bing).
+
+TEKNIS DATABASE:
+   - Nama Tabel : posts
+   - Nama Kolom : ai_content
+   - Tipe Data  : LONGTEXT
+
+FORMAT DATA (JSON):
+   Bot Python Anda harus menyimpan data dalam format JSON Array (List of Strings).
+   Contoh format yang di-insert ke database:
+   ["Paragraf pembuka...", "Isi artikel paragraf 2...", "Kesimpulan"]
+
+TAMPILAN DI WEB:
+   - Jika kolom 'ai_content' ADA isinya: Tampil Paling Atas (Prioritas Utama).
+   - Artikel lama (Bing): Tampil di bawahnya sebagai pelengkap.
+   - Home Page: Cuplikan (Excerpt) akan diambil dari AI Content.
+
+
+4. TROUBLESHOOTING
+------------------
+Q: Kolom input Prefix/Suffix tidak muncul di Settings?
+A: Jalankan "php artisan db:seed --class=SettingsSeeder"
+
+Q: Konten AI tidak muncul?
+A: Pastikan format JSON benar dan kolom 'ai_content' tidak null.
+
+Q: php depreciate?
+A: masuk ke root, ketik perintah update-alternatives --config php .pilih opsi php 81
+php artisan db:seed --class=DatabaseSeeder
